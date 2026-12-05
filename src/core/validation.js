@@ -1,13 +1,11 @@
-import { MAX_POINT } from './grading.js';
+import { MAX_POINT, gradeForPoint } from './grading.js';
 
 const isNum = (v) => v !== '' && v != null && Number.isFinite(Number(v));
 
-/** @returns {string|null} an error message, or null if the row is valid. Assumes marks are present. */
-export function validateCourse({ credit, full, obtained }) {
+/** @returns {string|null} an error message, or null if valid. Assumes a grade point is present. */
+export function validateCourse({ credit, point }) {
   if (!isNum(credit) || Number(credit) <= 0) return 'credit must be greater than 0';
-  if (!isNum(full) || Number(full) <= 0) return 'full marks must be greater than 0';
-  if (!isNum(obtained) || Number(obtained) < 0) return 'marks must be 0 or more';
-  if (Number(obtained) > Number(full)) return `marks (${obtained}) exceed full marks (${full})`;
+  if (!gradeForPoint(point)) return `${point} is not a valid grade point`;
   return null;
 }
 

@@ -14,12 +14,12 @@ export function normalizeCurriculum(data) {
     for (const sem of year.semesters ?? []) {
       const courses = [];
       for (const c of sem.courses ?? []) {
-        const credit = Number(c.credit), full = Number(c.marks);
-        if (!(credit > 0) || !(full > 0)) {
+        const credit = Number(c.credit);
+        if (!(credit > 0)) {
           warnings.push(`Skipped invalid course ${c.course_code ?? '?'} in ${year.year} ${sem.semester}`);
           continue;
         }
-        courses.push({ code: c.course_code ?? '', title: c.course_title ?? '', credit, full });
+        courses.push({ code: c.course_code ?? '', title: c.course_title ?? '', credit });
       }
       semesters.push({ id: semesters.length, name: `${year.year} – ${sem.semester}`, courses });
     }

@@ -14,7 +14,8 @@ export const GRADES = Object.freeze([
 
 export const MAX_POINT = GRADES[0].point;
 
-/** Grade for obtained/full marks. Cross-multiplies to avoid floating-point error at boundaries. */
-export function gradeFor(obtained, full) {
-  return GRADES.find((g) => obtained * 100 >= g.min * full);
+/** Grade entry for an exact grade point (e.g. "3.25" or 4), or undefined if not on the official scale. */
+export function gradeForPoint(point) {
+  if (point === '' || point == null) return undefined;
+  return GRADES.find((g) => g.point === Number(point));
 }
