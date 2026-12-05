@@ -1,0 +1,203 @@
+{
+  "program": "B.Sc. in Computer Science & Engineering",
+  "university": "Jagannath University",
+  "department": "Dept. of Computer Science & Engineering",
+  "session": "2021-2022",
+  "overall_totals": {
+    "total_marks": 5800,
+    "total_credits": 160
+  },
+  "years": [
+    {
+      "year": "1st Year",
+      "semesters": [
+        {
+          "semester": "1st Semester",
+          "total_marks": 750,
+          "total_credits": 22.5,
+          "courses": [
+            { "course_code": "CSE-1101", "course_title": "Introduction to Computer Science and IT", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-1102", "course_title": "Structured Programming Language", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-1103", "course_title": "Structured Programming Language Lab", "category": "Major", "marks": 50, "credit": 1.5 },
+            { "course_code": "CSER-1104", "course_title": "Math-I (Calculus)", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSER-1105", "course_title": "Physics", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-1106", "course_title": "Electrical Circuit Analysis", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-1107", "course_title": "Electrical Circuit Analysis Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSER-1108", "course_title": "English", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSER-1109", "course_title": "History of the Liberation War of Bangladesh", "category": "Non-Major", "marks": 50, "credit": 2 }
+          ]
+        },
+        {
+          "semester": "2nd Semester",
+          "total_marks": 750,
+          "total_credits": 21.5,
+          "courses": [
+            { "course_code": "CSE-1201", "course_title": "Object Oriented Programming-I", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-1202", "course_title": "Object Oriented Programming-I Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-1203", "course_title": "Data Structure", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-1204", "course_title": "Data Structure Lab", "category": "Major", "marks": 50, "credit": 1.5 },
+            { "course_code": "CSE-1205", "course_title": "Basic Electronics", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-1206", "course_title": "Basic Electronics Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSER-1207", "course_title": "Math-II (Linear Algebra)", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-1208", "course_title": "Discrete Mathematics", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSER-1209", "course_title": "Economics", "category": "Non-Major", "marks": 50, "credit": 2 },
+            { "course_code": "CSEV-1210", "course_title": "Viva-Voce", "category": "Major", "marks": 50, "credit": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "year": "2nd Year",
+      "semesters": [
+        {
+          "semester": "1st Semester",
+          "total_marks": 750,
+          "total_credits": 20,
+          "courses": [
+            { "course_code": "CSE-2101", "course_title": "Object Oriented Programming-II", "category": "Major", "marks": 50, "credit": 2 },
+            { "course_code": "CSEL-2102", "course_title": "Object Oriented Programming-II Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-2103", "course_title": "Digital Logic Design", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-2104", "course_title": "Digital Logic Design Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSER-2105", "course_title": "Math-III (Ordinary Differential Equation)", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-2106", "course_title": "Probability and Statistics for Computer Science", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-2107", "course_title": "Data Communication", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-2108", "course_title": "Data Communication Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSER-2109", "course_title": "Financial and Managerial Accounting", "category": "Non-Major", "marks": 100, "credit": 3 }
+          ]
+        },
+        {
+          "semester": "2nd Semester",
+          "total_marks": 700,
+          "total_credits": 19,
+          "courses": [
+            { "course_code": "CSE-2201", "course_title": "Computer Architecture", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-2202", "course_title": "Computer Architecture Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-2203", "course_title": "Database Management System", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-2204", "course_title": "Database Management System Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSER-2205", "course_title": "Math-IV (Complex Variable, Fourier and Laplace Transform)", "category": "Non-Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSER-2206", "course_title": "Numerical Analysis", "category": "Non-Major", "marks": 50, "credit": 2 },
+            { "course_code": "CSEL-2207", "course_title": "Numerical Analysis Lab", "category": "Non-Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-2208", "course_title": "Design and Analysis of Algorithm", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-2209", "course_title": "Design and Analysis of Algorithm Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSEV-2210", "course_title": "Viva-Voce", "category": "Major", "marks": 50, "credit": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "year": "3rd Year",
+      "semesters": [
+        {
+          "semester": "1st Semester",
+          "total_marks": 700,
+          "total_credits": 19,
+          "courses": [
+            { "course_code": "CSE-3101", "course_title": "Theory of Computation", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-3102", "course_title": "Mathematical Analysis for Computer Science", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSE-3103", "course_title": "Operating Systems", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3104", "course_title": "Operating Systems Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-3105", "course_title": "Microprocessor and Assembly Language", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3106", "course_title": "Microprocessor and Assembly Language Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-3107", "course_title": "Computer Networks", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3108", "course_title": "Computer Networks Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSEP-3109", "course_title": "Internet and Web Programming (Project)", "category": "Major", "marks": 50, "credit": 1 }
+          ]
+        },
+        {
+          "semester": "2nd Semester",
+          "total_marks": 750,
+          "total_credits": 19,
+          "courses": [
+            { "course_code": "CSE-3201", "course_title": "Compiler Design and Construction", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3202", "course_title": "Compiler Design and Construction Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-3203", "course_title": "High Level Programming Language", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3204", "course_title": "High Level Programming Language Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-3206", "course_title": "Software Engineering", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3207", "course_title": "Software Engineering Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-3208", "course_title": "IoT and Embedded System", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-3209", "course_title": "IoT and Embedded System Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSEP-3210", "course_title": "Application Design and Development (Project)", "category": "Major", "marks": 50, "credit": 2 },
+            { "course_code": "CSEV-3211", "course_title": "Viva-Voce", "category": "Not specified", "marks": 50, "credit": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "year": "4th Year",
+      "semesters": [
+        {
+          "semester": "1st Semester",
+          "total_marks": 750,
+          "total_credits": 20,
+          "courses": [
+            { "course_code": "CSE-4101", "course_title": "Artificial Intelligence", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-4102", "course_title": "Artificial Intelligence Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-4103", "course_title": "Digital Image Processing", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-4104", "course_title": "Digital Image Processing Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-4105", "course_title": "Computer Graphics and Animation", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-4106", "course_title": "Computer Graphics and Animation Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-4107", "course_title": "Data Mining and Machine Learning", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-4108", "course_title": "Data Mining and Machine Learning Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-4109", "course_title": "Cryptography and Network Security", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-4110", "course_title": "Cryptography and Network Security Lab", "category": "Major", "marks": 50, "credit": 1 }
+          ]
+        },
+        {
+          "semester": "2nd Semester",
+          "total_marks": 700,
+          "total_credits": 19,
+          "courses": [
+            { "course_code": "CSET-4201", "course_title": "Thesis", "category": "Major", "marks": 200, "credit": 6 },
+            { "course_code": "CSEP-4201", "course_title": "Project", "category": "Major", "marks": 200, "credit": 6 },
+            { "course_code": "CSEV-4202", "course_title": "Viva Voce", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-42**", "course_title": "Option-I", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-42**", "course_title": "Option-I Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-42**", "course_title": "Option-II", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-42**", "course_title": "Option-II Lab", "category": "Major", "marks": 50, "credit": 1 },
+            { "course_code": "CSE-42**", "course_title": "Option-III", "category": "Major", "marks": 100, "credit": 3 },
+            { "course_code": "CSEL-42**", "course_title": "Option-III Lab", "category": "Major", "marks": 50, "credit": 1 }
+          ],
+          "optional_subjects": {
+            "note": "Optional subjects listed on the last page of the source document. Students choose from these to fill Option-I, Option-II and Option-III.",
+            "courses": [
+              { "course_code": "CSE-4203", "course_title": "Simulation & Modeling", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4204", "course_title": "Simulation & Modeling Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4205", "course_title": "Distributed Systems", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4206", "course_title": "Distributed Systems Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4207", "course_title": "Network Routing and Switching", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4208", "course_title": "Network Routing and Switching Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4209", "course_title": "System Programming", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4210", "course_title": "System Programming Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4211", "course_title": "Distributed Database System", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4212", "course_title": "Distributed Database System Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4213", "course_title": "Neural Network & Fuzzy System", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4214", "course_title": "Neural Network & Fuzzy System Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4215", "course_title": "Digital System Design", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4216", "course_title": "Digital System Design Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4217", "course_title": "Digital Electronics and Pulse Techniques", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4218", "course_title": "Digital Electronics and Pulse Techniques Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4219", "course_title": "Digital Forensics and Investigation", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4220", "course_title": "Digital Forensics and Investigation Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4221", "course_title": "Natural Language Processing", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4222", "course_title": "Natural Language Processing Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4223", "course_title": "System Analysis and Design", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4224", "course_title": "System Analysis and Design Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4225", "course_title": "VLSI Design", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4226", "course_title": "VLSI Design Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4227", "course_title": "Pattern Recognition", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4228", "course_title": "Pattern Recognition Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4229", "course_title": "Cloud Computing", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4230", "course_title": "Cloud Computing Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4231", "course_title": "Network Programming", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4232", "course_title": "Network Programming Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4233", "course_title": "Image and Video Quality Assurance", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4234", "course_title": "Image and Video Quality Assurance Lab", "category": "Major", "marks": 50, "credit": 1 },
+              { "course_code": "CSE-4235", "course_title": "Blockchain Technology and Application", "category": "Major", "marks": 100, "credit": 3 },
+              { "course_code": "CSEL-4236", "course_title": "Blockchain Technology and Application Lab", "category": "Major", "marks": 50, "credit": 1 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
