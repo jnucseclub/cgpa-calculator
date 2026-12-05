@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA &amp; CGPA Calculator</title>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+  <main class="mx-auto max-w-3xl p-3 sm:p-6">
+    <header class="mb-4">
+      <h1 class="text-2xl font-bold tracking-tight">GPA &amp; CGPA Calculator</h1>
+      <p id="program" class="text-sm text-slate-500"></p>
+    </header>
+    <div id="warnings" hidden class="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm"></div>
+    <nav class="mb-4 flex gap-2" role="tablist">
+      <button data-tab="gpa" role="tab">Semester GPA</button>
+      <button data-tab="cgpa" role="tab">Cumulative CGPA</button>
+    </nav>
+    <section id="view-gpa"></section>
+    <section id="view-cgpa" hidden></section>
+    <section id="scale" class="mt-6 rounded-2xl bg-white p-3 text-xs text-slate-600 shadow-sm sm:p-4"></section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
