@@ -1,25 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-pt-16 scroll-pb-28">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fafc">
   <title>GPA &amp; CGPA Calculator</title>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
-  <main class="mx-auto max-w-3xl p-3 sm:p-6">
-    <header class="mb-4">
-      <h1 class="text-2xl font-bold tracking-tight">GPA &amp; CGPA Calculator</h1>
-      <p id="program" class="text-sm text-slate-500"></p>
-    </header>
-    <div id="warnings" hidden class="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm"></div>
-    <nav class="mb-4 flex gap-2" role="tablist">
-      <button data-tab="gpa" role="tab">Semester GPA</button>
-      <button data-tab="cgpa" role="tab">Cumulative CGPA</button>
-    </nav>
-    <section id="view-gpa"></section>
-    <section id="view-cgpa" hidden></section>
-    <section id="scale" class="mt-6 rounded-2xl bg-white p-3 text-xs text-slate-600 shadow-sm sm:p-4"></section>
+<body class="min-h-dvh bg-slate-50 text-slate-800 antialiased">
+  <header class="mx-auto max-w-3xl px-3 pt-3 sm:px-6 sm:pt-6">
+    <h1 class="text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">GPA &amp; CGPA Calculator</h1>
+    <p id="program" class="truncate text-xs text-slate-500 sm:text-sm"></p>
+  </header>
+  <nav class="sticky top-0 z-20 bg-slate-50 px-3 py-2 sm:px-6" aria-label="Calculator mode">
+    <div class="mx-auto grid max-w-3xl grid-cols-2 gap-1 rounded-xl bg-slate-200/70 p-1" role="tablist">
+      <button type="button" data-tab="gpa" role="tab" aria-controls="view-gpa">Semester GPA</button>
+      <button type="button" data-tab="cgpa" role="tab" aria-controls="view-cgpa">Cumulative CGPA</button>
+    </div>
+  </nav>
+  <main class="mx-auto max-w-3xl px-3 pb-28 sm:px-6">
+    <div id="warnings" hidden class="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"></div>
+    <section id="view-gpa" role="tabpanel"></section>
+    <section id="view-cgpa" role="tabpanel" hidden></section>
+    <section id="scale" class="mt-4"></section>
   </main>
+  <div id="result-bar" class="fixed inset-x-0 bottom-0 z-30"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

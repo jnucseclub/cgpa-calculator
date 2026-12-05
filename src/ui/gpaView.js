@@ -1,69 +1,82 @@
 import { evaluateCourses, average } from '../core/calc.js';
 import { curriculum } from '../data/loader.js';
-import { rowsFromSemester, newRow } from '../utils/rows.js';
+import { rowsFromSemester } from '../utils/rows.js';
 import { fmt, esc } from '../utils/format.js';
-import { courseList, resultCard, buttonClass, gradeBadge } from './components.js';
+import { courseList, courseActions, applyRowInput, applyRowAction, paintRows, focusRow, card, icons } from './components.js';
+import { publish } from './resultBar.js';
 
 const rowsBySem = new Map(); // semester id → rows (kept when switching semesters)
 let selected = 0;
+const defaults = () => rowsFromSemester(curriculum.semesters[selected]);
 const rows = () => {
-  if (!rowsBySem.has(selected)) rowsBySem.set(selected, rowsFromSemester(curriculum.semesters[selected]));
+  if (!rowsBySem.has(selected)) rowsBySem.set(selected, defaults());
   return rowsBySem.get(selected);
 };
 
+const navButton = 'grid size-10 shrink-0 place-items-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 active:bg-slate-100 disabled:opacity-40';
+
 export function mountGpa(root) {
+  const last = curriculum.semesters.length - 1;
   root.innerHTML = `
-    <div class="rounded-2xl bg-white p-3 shadow-sm sm:p-4">
-      <label class="mb-1 block text-sm font-medium text-slate-700" for="gpa-sem">Semester</label>
-      <select id="gpa-sem" class="mb-3 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm">
+    <div class="mb-3 flex gap-2">
+      <button type="button" class="${navButton}" data-step="-1" aria-label="Previous semester">${icons.left}</button>
+      <select id="gpa-sem" aria-label="Semester"
+        class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-base font-medium text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:text-sm">
         ${curriculum.semesters.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}
       </select>
-      <div id="gpa-list"></div>
-      <div class="mt-3 flex gap-2">
-        <button class="${buttonClass}" data-action="add">+ Add course</button>
-        <button class="${buttonClass}" data-action="reset">Reset to default</button>
-      </div>
+      <button type="button" class="${navButton}" data-step="1" aria-label="Next semester">${icons.right}</button>
     </div>
-    <div id="gpa-result" class="mt-4"></div>`;
+    <div class="${card}"><div id="gpa-list"></div>${courseActions()}</div>`;
 
   const list = root.querySelector('#gpa-list');
-  const result = root.querySelector('#gpa-result');
+  const select = root.querySelector('#gpa-sem');
 
   const renderResult = () => {
-    const ev = evaluateCourses(rows());
+    const rs = rows();
+    const ev = evaluateCourses(rs);
     const gpa = average(ev.points, ev.credits);
-    result.innerHTML = resultCard({
-      title: 'Semester GPA',
+    const graded = rs.length - ev.skipped;
+    publish('gpa', {
+      label: 'Semester GPA',
       value: fmt(gpa),
-      details: gpa == null
-        ? ['Select grade points to calculate']
-        : [`Credits ${fmt(ev.credits)}`, `Grade points ${fmt(ev.points)}`,
-           ...(ev.failed ? [`${ev.failed} failed`] : []),
-           ...(ev.skipped ? [`${ev.skipped} without a grade point ignored`] : [])],
+      summary: gpa == null ? 'Choose a grade for each course' : `${fmt(ev.credits, 1)} credits · ${graded}/${rs.length} graded`,
+      details: [
+        curriculum.semesters[selected].name,
+        `Credits counted: ${fmt(ev.credits)}`,
+        `Grade points: ${fmt(ev.points)}`,
+        ...(ev.failed ? [`${ev.failed} course(s) failed`] : []),
+        ...(ev.skipped ? [`${ev.skipped} course(s) without a grade are not counted`] : []),
+      ],
       errors: ev.errors,
     });
     return ev;
   };
-  const renderAll = () => { list.innerHTML = courseList(rows(), evaluateCourses(rows()), 'gpa'); renderResult(); };
+  const renderAll = (focus) => {
+    select.value = selected;
+    root.querySelector('[data-step="-1"]').disabled = selected === 0;
+    root.querySelector('[data-step="1"]').disabled = selected === last;
+    list.innerHTML = courseList(rows(), evaluateCourses(rows()));
+    renderResult();
+    focusRow(list, focus);
+  };
 
-  root.querySelector('#gpa-sem').addEventListener('change', (e) => { selected = Number(e.target.value); renderAll(); });
+  select.addEventListener('change', () => { selected = Number(select.value); renderAll(); });
   root.addEventListener('input', (e) => {
-    const card = e.target.closest('[data-row]');
-    if (!card || !e.target.dataset.field) return;
-    const row = rows().find((r) => r.id === Number(card.dataset.row));
-    row[e.target.dataset.field] = e.target.value.trim();
-    const ev = renderResult();
-    card.querySelector('[data-badge]').innerHTML = gradeBadge(ev.results.get(row.id));
+    if (!applyRowInput(e.target, rows())) return;
+    paintRows(list, rows(), renderResult());
   });
   root.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-action]')?.dataset.action;
-    if (a === 'add') rows().push(newRow());
-    else if (a === 'reset') rowsBySem.set(selected, rowsFromSemester(curriculum.semesters[selected]));
-    else if (a === 'remove-row') {
-      const id = Number(e.target.closest('[data-row]').dataset.row);
-      rowsBySem.set(selected, rows().filter((r) => r.id !== id));
-    } else return;
-    renderAll();
+    const step = e.target.closest('[data-step]');
+    if (step) {
+      selected = Math.min(last, Math.max(0, selected + Number(step.dataset.step)));
+      return renderAll();
+    }
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const res = applyRowAction(btn.dataset.action, btn, rows(), defaults);
+    if (!res) return;
+    rowsBySem.set(selected, res.rows);
+    renderAll(res.focus);
   });
   renderAll();
 }
