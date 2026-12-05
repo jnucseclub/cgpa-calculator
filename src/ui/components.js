@@ -1,4 +1,5 @@
 import { esc, fmt } from '../utils/format.js';
+import { GRADES } from '../core/grading.js';
 
 const input = 'w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200';
 const btn = 'rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-200 transition';
@@ -22,11 +23,13 @@ export function courseList(rows, evaluation, scope) {
         <input class="${input}" placeholder="Course title" aria-label="Course title" value="${esc(r.title)}" data-field="title">
         <button class="px-2 text-slate-400 hover:text-red-500" title="Remove course" aria-label="Remove course" data-action="remove-row">✕</button>
       </div>
-      <div class="grid grid-cols-4 items-end gap-2">
-        ${['credit:Credit', 'full:Full marks', 'obtained:Obtained'].map((s) => {
-          const [f, l] = s.split(':');
-          return `<label class="text-xs text-slate-500">${l}<input class="${input} mt-0.5" inputmode="decimal" value="${esc(r[f])}" data-field="${f}"></label>`;
-        }).join('')}
+      <div class="grid grid-cols-3 items-end gap-2">
+        <label class="text-xs text-slate-500">Credit<input class="${input} mt-0.5" inputmode="decimal" value="${esc(r.credit)}" data-field="credit"></label>
+        <label class="text-xs text-slate-500">Grade point
+          <select class="${input} mt-0.5" data-field="point" aria-label="Grade point">
+            <option value="">—</option>
+            ${GRADES.map((g) => `<option value="${g.point}" ${String(g.point) === r.point ? 'selected' : ''}>${fmt(g.point)} (${esc(g.letter)})</option>`).join('')}
+          </select></label>
         <div class="pb-1.5 text-center text-sm" data-badge>${gradeBadge(evaluation.results.get(r.id))}</div>
       </div>
     </div>`).join('')}</div>`;

@@ -36,10 +36,10 @@ export function mountGpa(root) {
       title: 'Semester GPA',
       value: fmt(gpa),
       details: gpa == null
-        ? ['Enter obtained marks to calculate']
+        ? ['Select grade points to calculate']
         : [`Credits ${fmt(ev.credits)}`, `Grade points ${fmt(ev.points)}`,
            ...(ev.failed ? [`${ev.failed} failed`] : []),
-           ...(ev.skipped ? [`${ev.skipped} without marks ignored`] : [])],
+           ...(ev.skipped ? [`${ev.skipped} without a grade point ignored`] : [])],
       errors: ev.errors,
     });
     return ev;

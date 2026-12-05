@@ -1,21 +1,21 @@
-import { gradeFor } from './grading.js';
+import { gradeForPoint } from './grading.js';
 import { validateCourse, validateSummary, isBlank } from './validation.js';
 
 /**
- * Evaluate course rows: { code, title, credit, full, obtained }.
- * Rows with blank obtained marks are skipped (not counted); invalid rows are reported, not counted.
+ * Evaluate course rows: { code, title, credit, point }.
+ * Rows with no grade point selected are skipped (not counted); invalid rows are reported, not counted.
  */
 export function evaluateCourses(rows) {
   const out = { results: new Map(), errors: [], skipped: 0, credits: 0, points: 0, failed: 0 };
   rows.forEach((row, i) => {
-    if (isBlank(row.obtained)) { out.skipped++; return; }
+    if (isBlank(row.point)) { out.skipped++; return; }
     const label = row.code || row.title || `Course ${i + 1}`;
     const err = validateCourse(row);
     if (err) { out.errors.push(`${label}: ${err}`); return; }
     const credit = Number(row.credit);
-    const grade = gradeFor(Number(row.obtained), Number(row.full));
+    const grade = gradeForPoint(row.point);
     const points = credit * grade.point;
-    out.results.set(row.id, { grade, points, percent: (Number(row.obtained) / Number(row.full)) * 100 });
+    out.results.set(row.id, { grade, points });
     out.credits += credit;
     out.points += points;
     if (grade.point === 0) out.failed++;
